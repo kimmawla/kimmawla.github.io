@@ -17,7 +17,7 @@ export const profile = {
 export const impact = [
   {
     title: 'AI-native SDLC',
-    body: 'Cut feature lead time by 50% globally through an AI-native delivery transformation, sustaining DORA elite engineering rigor across US, Canada, UK, Finland, and India.',
+    body: 'Cut feature lead time to production by 50% globally through an AI-native delivery transformation, sustaining DORA elite engineering rigor across US, Canada, UK, Finland, and India.',
   },
   {
     title: 'Agentic AI Product',

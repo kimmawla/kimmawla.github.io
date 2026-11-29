@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/site';
+const p = projects.find((x) => x.slug === 'mcp-toolcall-policy')!;
+---
+<Base title={`${p.name} — MCP policy engine`} description={p.summary}>
+  <p><a href="/#building">← Back</a></p>
+  <span class="pill">{p.status}</span>
+  <h1 style="margin-top:12px">{p.name}</h1>
+  <p class="muted">{p.summary}</p>
+
+  <section>
+    <h2>What it does</h2>
+    <p>It is a policy engine for MCP tool calls that never executes anything. Given a tool call and a YAML policy, <code>decide(call, policy)</code> returns <code>allow</code>, <code>deny</code> or <code>ask</code>. It ships as two PyPI packages, both at 0.1.0:</p>
+    <ul>
+      <li><code>mcp-toolcall-policy</code>: the decision engine plus a Claude Code PreToolUse hook adapter. Its only dependency is PyYAML.</li>
+      <li><code>mcp-toolcall-policy-mcp</code>: an MCP server for writing policies, with three tools: <code>evaluate_policy</code>, <code>explain_decision</code> and <code>lint_policy</code>. It takes pasted input only and enforces nothing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <pre><code>uv tool install mcp-toolcall-policy</code></pre>
+    <p class="muted">The hook runs the bare command, so it must be on your PATH; uv tool install does that.</p>
+    <p>The authoring server:</p>
+    <pre><code>uvx mcp-toolcall-policy-mcp</code></pre>
+    <p class="muted">To wire up the Claude Code hook, follow the Quick start in the repo README. It sets <code>onFailure</code> to <code>"block"</code>; see below for why.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Default deny.</strong> A call that no rule allows is denied.</li>
+      <li><strong>Fixed precedence.</strong> deny beats ask, and ask beats allow.</li>
+      <li><strong>Inputs fail closed.</strong> Bad or unexpected input leads to a deny, never an allow.</li>
+      <li><strong>Hash-chained decision log.</strong> Each decision is chained to the one before it, so edits to the log can be detected. It is tamper-evident, not tamper-proof.</li>
+      <li><strong>No raw argument values logged.</strong> The log records decisions, not the values passed to tools.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Evaluation</h2>
+    <p>The repo publishes a bypass-resistance evaluation: attempts to get a call past the policy that it should not pass.</p>
+    <ul>
+      <li><strong>In-sample:</strong> 88 in-sample cases used during development.</li>
+      <li><strong>Held-out set:</strong> 39 cases, frozen by hash and committed before a single run. Result: 39/39 decided as expected. That set has now been used once; the next release will use a fresh one.</li>
+      <li><strong>Caveat:</strong> the held-out expectations were derived from the spec by Claude in a separate session, and I reviewed them. The spec and the engine share an author: me, working with Claude Code, and the repo says so. This is not an independent evaluation and not a security guarantee.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tested in Claude Code</h2>
+    <p>A smoke test in real Claude Code confirmed three things:</p>
+    <ul>
+      <li>A call is denied by default.</li>
+      <li>A call is allowed when a rule allows it.</li>
+      <li>If the hook cannot start, the call goes through (fails open) unless <code>onFailure</code> is set to <code>"block"</code>. The Quick start includes that setting.</li>
+    </ul>
+    <p><a href={`${p.links.repo}/blob/main/docs/smoke-test.md`}>Smoke test write-up (docs/smoke-test.md)</a></p>
+    <p class="muted">Only the case where the hook cannot start was tested. Crash and timeout behavior comes from Claude Code's documentation and was not verified.</p>
+  </section>
+
+  <section>
+    <h2>Known limits</h2>
+    <ul>
+      <li>Only MCP tool calls are decided. Built-in tools such as Bash and Edit do not reach the hook, so an agent that has those tools can change the policy file.</li>
+      <li>Decision logging is POSIX-only.</li>
+      <li>Paths are matched lexically and case-sensitively, and symlinks are not resolved, so on case-insensitive filesystems such as the macOS default, differently-cased paths are different strings.</li>
+      <li><code>host_in</code> ignores ports.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <ul>
+      <li><a href={p.links.repo}>Source on GitHub</a></li>
+      <li><a href={p.links.pypi}>PyPI package (engine and hook)</a></li>
+      <li><a href={p.links.pypiMcp}>PyPI package (authoring MCP server)</a></li>
+      <li><a href={p.links.registry}>Official MCP Registry entry (JSON)</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; }
+</style>

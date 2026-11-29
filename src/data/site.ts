@@ -77,6 +77,18 @@ export const projects = [
       pypi: 'https://pypi.org/project/mcp-supply-audit/',
     },
   },
+  {
+    slug: 'mcp-toolcall-policy',
+    name: 'mcp-toolcall-policy',
+    summary: 'Decides whether an agent’s MCP tool call is allowed, denied, or needs human review.',
+    status: 'Published · v0.1.0',
+    links: {
+      repo: 'https://github.com/kimmawla/mcp-toolcall-policy',
+      registry: 'https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kimmawla%2Fmcp-toolcall-policy-mcp',
+      pypi: 'https://pypi.org/project/mcp-toolcall-policy/',
+      pypiMcp: 'https://pypi.org/project/mcp-toolcall-policy-mcp/',
+    },
+  },
 ];
 
 export const writing: { title: string; url: string; venue: string }[] = [

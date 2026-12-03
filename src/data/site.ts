@@ -29,7 +29,7 @@ export const impact = [
   },
   {
     title: 'Rapid Growth',
-    body: 'Sustained 25%+ YoY ARR growth at Black Duck; tripled ARR to ~$60M as CTO at Info Image, ; drove 0-40 engineering hyper growth in 12 months at Citrix.',
+    body: 'Sustained 25%+ YoY ARR growth at Black Duck; drove 6x ARR growth to ~$60M as CTO at InfoIMAGE, ; drove 0-40 engineering hyper growth in 12 months at Citrix.',
   },
   {
     title: 'Engineering Transformation',

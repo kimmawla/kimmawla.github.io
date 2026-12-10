@@ -25,7 +25,7 @@ export const impact = [
   },
   {
     title: 'Unified Security Platform',
-    body: 'Led engineering for $300M+ ARR security product line - unified six acquired and organic products into Polaris SaaS ASPM platform, enabled DevSec product pivot via cloud and AI security expansions.',
+    body: 'Led engineering for $300M+ ARR security product line - unified six acquired and organic products into Polaris SaaS ASPM platform, enabled DevSec/AI SPM product pivot via code-to-cloud-to-agent security expansions.',
   },
   {
     title: 'Rapid Growth',
